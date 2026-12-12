@@ -32,7 +32,7 @@
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0">
-            <Button Content="Diákok betöltése"></Button>
+            <Button Content="Diákok betöltése" Click="jsonbol"></Button>
             <Label Content="Vezetéknév"></Label>
             <TextBox x:Name="vezNev"></TextBox>
             
