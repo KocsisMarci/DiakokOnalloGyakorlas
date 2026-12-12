@@ -5,8 +5,64 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiákokÖnállóGyakorlás"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="MainWindow" Height="500" Width="800">
 
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+        
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+        
+    </Window.Resources>
+    <Grid>
+       
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+            <Button Content="Diákok betöltése"></Button>
+            <Label Content="Vezetéknév"></Label>
+            <TextBox x:Name="vezNev"></TextBox>
+            
+            <Label Content="Keresztnév"></Label>
+            <TextBox x:Name="kerzNev"></TextBox>
+            
+            <Label Content="Telefonszám"></Label>
+            <TextBox x:Name="tel"></TextBox>
+            
+            <Label Content="Emailcím"></Label>
+            <TextBox x:Name="emails"></TextBox>
+
+            <Label Content="Zsebpénz"></Label>
+            <TextBox x:Name="penz"></TextBox>
+
+            <Label Content="Telefontípus"></Label>
+            
+            <ComboBox x:Name="tipus">
+                <ComboBoxItem Content="iphone"></ComboBoxItem>
+                <ComboBoxItem Content="android"></ComboBoxItem>
+                <ComboBoxItem Content="egyéb"></ComboBoxItem>
+            </ComboBox>
+
+            <Button Click="hozzaadas" Content="Hozzáadás"></Button>
+
+            <Button Click="modositas" Content="Kiválasztott diák módosítása"></Button>
+
+            <Button Click="torles" Content="Kiválasztott diák törlése"></Button>
+        </StackPanel>
+
+        <DataGrid Grid.Column="1" x:Name="dataGrid" SelectionChanged="valtas"></DataGrid>
     </Grid>
 </Window>

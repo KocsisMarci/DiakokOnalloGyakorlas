@@ -20,5 +20,19 @@ namespace DiákokÖnállóGyakorlás
         {
             InitializeComponent();
         }
+
+
+        private void hozzaadas(object sender, RoutedEventArgs e) { }
+
+        private void modositas(object sender, RoutedEventArgs e) { }
+
+
+        private void torles(object sender, RoutedEventArgs e) { 
+        
+        }
+
+        private void valtas(object sender, RoutedEventArgs e) { 
+        
+        }
     }
 }
