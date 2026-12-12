@@ -11,6 +11,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace DiákokÖnállóGyakorlás
 {
@@ -72,8 +73,17 @@ namespace DiákokÖnállóGyakorlás
             dataGrid.ItemsSource = diakok;
         }
 
-        private void jsonbe(object sender, RoutedEventArgs e) { 
-        
+        private void jsonbe(object sender, RoutedEventArgs e) {
+            var bealllitasok = new JsonSerializerOptions { 
+                WriteIndented=true,
+                Encoder=JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+
+
+            string szoveg = JsonSerializer.Serialize<List<Diak>>(diakok);
+
+            File.WriteAllText("diakok.json", szoveg);
+
         }
 
         private void hozzaadas(object sender, RoutedEventArgs e) {
@@ -86,10 +96,10 @@ namespace DiákokÖnállóGyakorlás
             tel.Text = "";
             email.Text = "";
             penz.Text = "";
-            tipus.SelectedIndex = 0;
 
 
             dataGrid.Items.Refresh();
+            jsonbe(sender,e);
         }
 
         private void modositas(object sender, RoutedEventArgs e)
@@ -110,16 +120,16 @@ namespace DiákokÖnállóGyakorlás
             if (dataGrid.SelectedItem is Diak) {
                 Diak torlendo = (Diak)dataGrid.SelectedItem;
                 diakok.Remove(torlendo);
+                /*
                 vezNev.Text = "";
                 kerNev.Text = "";
                 tel.Text = "";
                 email.Text = "";
                 penz.Text = "";
-                tipus.SelectedIndex = 0;
-
+                */
                 dataGrid.ItemsSource = diakok; //Mondjuk ez mellőzhető mert már beállítottuk
                 dataGrid.Items.Refresh();
-              
+                jsonbe(sender, e);
             }
 
             else
