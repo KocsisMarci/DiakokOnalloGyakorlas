@@ -76,17 +76,93 @@ namespace DiákokÖnállóGyakorlás
         
         }
 
-        private void hozzaadas(object sender, RoutedEventArgs e) { }
+        private void hozzaadas(object sender, RoutedEventArgs e) {
+            ComboBoxItem kivalasztott = tipus.SelectedItem as ComboBoxItem;
 
-        private void modositas(object sender, RoutedEventArgs e) { }
+            Diak diak = new Diak(new Nev(vezNev.Text, kerNev.Text),tel.Text, email.Text, int.Parse(penz.Text), kivalasztott.Content.ToString());
+            diakok.Add(diak);
+            vezNev.Text = "";
+            kerNev.Text = "";
+            tel.Text = "";
+            email.Text = "";
+            penz.Text = "";
+            tipus.SelectedIndex = 0;
 
 
-        private void torles(object sender, RoutedEventArgs e) { 
-        
+            dataGrid.Items.Refresh();
         }
 
-        private void valtas(object sender, RoutedEventArgs e) { 
-        
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is not Diak) {
+                MessageBox.Show("Ki kell választani egy diákot a módosításhoz", "üzenet", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+            else
+            {
+                torles(sender, e);
+                hozzaadas(sender, e);
+
+            }
         }
+
+        private void torles(object sender, RoutedEventArgs e) {
+            if (dataGrid.SelectedItem is Diak) {
+                Diak torlendo = (Diak)dataGrid.SelectedItem;
+                diakok.Remove(torlendo);
+                vezNev.Text = "";
+                kerNev.Text = "";
+                tel.Text = "";
+                email.Text = "";
+                penz.Text = "";
+                tipus.SelectedIndex = 0;
+
+                dataGrid.ItemsSource = diakok; //Mondjuk ez mellőzhető mert már beállítottuk
+                dataGrid.Items.Refresh();
+              
+            }
+
+            else
+            {
+                MessageBox.Show("A törléshez ki kell választani egy diákot");
+            }
+        }
+
+
+
+        private void valtas(object sender, RoutedEventArgs e) {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                Diak adott = dataGrid.SelectedItem as Diak;
+
+
+                vezNev.Text=adott.név.vezetéknév;
+                
+                kerNev.Text=adott.név.keresztnév;
+                tel.Text = adott.telefonszám;
+                email.Text=adott.emailcím;
+                penz.Text=adott.zsebpénz.ToString();
+
+                //Tudom, hogy suliban nem így csináltuk
+                switch (adott.telefonTípus) {
+                    case "iphone":
+                        tipus.SelectedIndex = 0;
+                        break;
+
+                    case "android":
+                        tipus.SelectedIndex = 1;
+                        break;
+
+                    case "egyéb":
+                        tipus.SelectedIndex = 2;
+                        break;
+
+                    default:
+                        MessageBox.Show("Hiba történt", "Érdekes eset", MessageBoxButton.OK, MessageBoxImage.Error);
+                        break;
+                }
+            
+        }
+    }
     }
 }

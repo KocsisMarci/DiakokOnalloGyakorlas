@@ -10,6 +10,11 @@
     <Window.Resources>
         <Style TargetType="Button">
             <Setter Property="Margin" Value="3"></Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Cursor" Value="Hand"></Setter>
+                </Trigger>
+            </Style.Triggers>
         </Style>
         
         <Style TargetType="TextBox">
@@ -22,6 +27,11 @@
 
         <Style TargetType="ComboBox">
             <Setter Property="Margin" Value="3"></Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Cursor" Value="Hand"></Setter>
+                </Trigger>
+            </Style.Triggers>
         </Style>
         
     </Window.Resources>
@@ -37,13 +47,13 @@
             <TextBox x:Name="vezNev"></TextBox>
             
             <Label Content="Keresztnév"></Label>
-            <TextBox x:Name="kerzNev"></TextBox>
+            <TextBox x:Name="kerNev"></TextBox>
             
             <Label Content="Telefonszám"></Label>
             <TextBox x:Name="tel"></TextBox>
             
             <Label Content="Emailcím"></Label>
-            <TextBox x:Name="emails"></TextBox>
+            <TextBox x:Name="email"></TextBox>
 
             <Label Content="Zsebpénz"></Label>
             <TextBox x:Name="penz"></TextBox>
